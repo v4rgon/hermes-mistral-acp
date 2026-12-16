@@ -4,7 +4,7 @@ A community model provider that uses the local Mistral Vibe CLI over Agent Clien
 
 ## Install
 
-Requires Hermes Agent **0.23.4 or newer**, `uv`, and **Mistral Vibe 2.24.5**. The release was tested on macOS. Install and sign in to Vibe first:
+Requires Hermes Agent **0.23.4 or newer**, `uv`, and **Mistral Vibe 2.24.5**. The release was tested on macOS and Linux (Vibe 2.24.5, Hermes v1.0.4). Install and sign in to Vibe first:
 
 ```sh
 uv tool install mistral-vibe==2.24.5
