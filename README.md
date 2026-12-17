@@ -26,6 +26,7 @@ input_price = 0.105
 output_price = 0.3
 cached_input_price = 0.0125
 supports_images = true
+temperature = 1.0
 
 [[models]]
 name = "mistral-5-flash"
@@ -36,7 +37,12 @@ input_price = 0.21
 output_price = 0.6
 cached_input_price = 0.025
 supports_images = true
+temperature = 1.0
 ```
+
+Note: `temperature = 1.0` is required — Mistral 5 Nano/Flash reject the
+ModelConfig default temperature (0.2) with `temperature is controlled by
+reasoning_effort for this model; omit it or use 1.0`.
 
 Then select with `-m mistral-5-nano` (alias `nano`) or `-m mistral-5-flash` (alias `flash`).
 
