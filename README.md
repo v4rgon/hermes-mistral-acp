@@ -12,7 +12,33 @@ vibe --setup
 hermes plugins install Thorballer/hermes-mistral-acp --enable
 ```
 
-Select **Mistral Vibe (ACP)** in `/model`, or use `hermes -z 'Reply with OK.' --provider mistral-acp -m deepseek-v4-1-flash-1017`. Model choices are Mistral Large 4, GLM 5.3, GLM 5.3 Flash, and DeepSeek V4.1 Flash, subject to Vibe's session model configuration and your Mistral account. Use the Vibe CLI to configure models not offered by its default installation; the plugin will reject an unavailable model rather than silently switch. Aliases: `large`, `glm`, `glm-flash`, and `deepseek`.
+Select **Mistral Vibe (ACP)** in `/model`, or use `hermes -z 'Reply with OK.' --provider mistral-acp -m deepseek-v4-1-flash-1017`. Model choices are Mistral Large 4, GLM 5.3, GLM 5.3 Flash, DeepSeek V4.1 Flash, and (when configured in `~/.vibe/config.toml`, see below) Mistral 5 Nano and Mistral 5 Flash, subject to Vibe's session model configuration and your Mistral account. Use the Vibe CLI to configure models not offered by its default installation; the plugin will reject an unavailable model rather than silently switch. Aliases: `large`, `glm`, `glm-flash`, `deepseek`, `nano`, `flash`, `m5nano`, and `m5flash`.
+
+To use Mistral 5 Nano / Flash with this plugin (no plugin or Vibe upgrade needed), add them to `~/.vibe/config.toml`:
+
+```toml
+[[models]]
+name = "mistral-5-nano"
+provider = "mistral"
+alias = "mistral-5-nano"
+display_name = "Mistral 5 Nano"
+input_price = 0.105
+output_price = 0.3
+cached_input_price = 0.0125
+supports_images = true
+
+[[models]]
+name = "mistral-5-flash"
+provider = "mistral"
+alias = "mistral-5-flash"
+display_name = "Mistral 5 Flash"
+input_price = 0.21
+output_price = 0.6
+cached_input_price = 0.025
+supports_images = true
+```
+
+Then select with `-m mistral-5-nano` (alias `nano`) or `-m mistral-5-flash` (alias `flash`).
 
 ## Security, privacy and compatibility
 

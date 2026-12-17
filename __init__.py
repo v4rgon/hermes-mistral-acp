@@ -85,8 +85,10 @@ register_provider(MistralACPProfile(
     supports_health_check=False,
     supports_vision=False,
     supports_streaming=True,
-    fallback_models=('mistral-large-4', 'zai-glm-5-3', 'zai-glm-5-3-flash', 'deepseek-v4-1-flash-1017'),
+    fallback_models=('mistral-large-4', 'zai-glm-5-3', 'zai-glm-5-3-flash', 'deepseek-v4-1-flash-1017', 'mistral-5-nano', 'mistral-5-flash'),
     model_aliases={'large': 'mistral-large-4', 'glm': 'zai-glm-5-3',
                    'glm-flash': 'zai-glm-5-3-flash', 'deepseek': 'deepseek-v4-1-flash-1017',
-                   'ds': 'deepseek-v4-1-flash-1017'},
+                   'ds': 'deepseek-v4-1-flash-1017',
+                   'nano': 'mistral-5-nano', 'flash': 'mistral-5-flash',
+                   'm5nano': 'mistral-5-nano', 'm5flash': 'mistral-5-flash'},
 ))
